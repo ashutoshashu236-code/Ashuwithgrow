@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASHU WITH GROW</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b0b0b;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:1200px;
+height:75px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+
+z-index:1000;
+box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+.brand{
+font-size:24px;
+font-weight:800;
+letter-spacing:3px;
+color:#fff;
+text-transform:uppercase;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:140px 20px 20px;
+
+background:
+linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.90)),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:52px;
+font-weight:800;
+line-height:1.2;
+margin-bottom:25px;
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:16px 38px;
+background:#1e3a8a;
+color:#fff;
+border:2px solid #fff;
+text-decoration:none;
+font-weight:600;
+border-radius:10px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+background:#2563eb;
+}
+
+.section{
+padding:100px 20px;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#151515;
+padding:25px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:#3b82f6;
+}
+
+.card i{
+font-size:35px;
+color:#3b82f6;
+margin-bottom:20px;
+}
+
+.card h3{
+margin-bottom:12px;
+}
+
+.card p{
+color:#cfcfcf;
+line-height:1.7;
+}
+/* ABOUT */
+
+.about{
+background:#151515;
+padding:50px;
+border-radius:20px;
+text-align:center;
+font-size:18px;
+color:#cfcfcf;
+line-height:2;
+}
+
+/* CTA */
+
+.cta{
+padding:120px 20px;
+text-align:center;
+background:#111;
+}
+
+.cta h2{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.cta p{
+max-width:700px;
+margin:auto;
+color:#cfcfcf;
+line-height:1.8;
+}
+
+/* WhatsApp Button */
+
+.whatsapp-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 22px;
+background:#000;
+color:#fff;
+text-decoration:none;
+border:2px solid #fff;
+border-radius:10px;
+font-weight:600;
+transition:.3s;
+}
+
+.whatsapp-btn:hover{
+background:#fff;
+color:#000;
+}
+
+.whatsapp-btn i{
+margin-right:10px;
+font-size:18px;
+}
+
+/* Footer */
+
+footer{
+padding:35px;
+text-align:center;
+color:#888;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+/* Floating WhatsApp */
+
+.floating-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:#25D366;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+z-index:999;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:34px;
+}
+
+.section-title{
+font-size:30px;
+}
+
+.about{
+padding:30px;
+font-size:16px;
+}
+
+.cta h2{
+font-size:34px;
+}
+
+}
+.card{
+opacity:0;
+transform:translateY(40px);
+transition:all .8s ease;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div id="progress-bar"></div>
+
+<header>
+<div class="brand">
+ASHU WITH GROW
+</div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Unlock Your Potential.<br>
+Build Valuable Skills.<br>
+Create Your Future.
+</h1>
+
+<a class="btn"
+href="https://docs.google.com/forms/d/e/1FAIpQLSeLSg4gEL1TKtpG9tIxPaBSSFnSpLuaC_bhXBoTnaKT5txjQw/viewform?usp=header"
+target="_blank">
+Apply Now
+</a>
+
+</div>
+
+</section>
+<!-- WHAT YOU CAN LEARN -->
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Why Choose ASHU WITH GROW?</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fas fa-user-check"></i>
+<h3>Beginner Friendly</h3>
+<p>Designed for beginners with easy-to-understand lessons.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-mobile-alt"></i>
+<h3>Learn on Mobile</h3>
+<p>Access the learning content anytime using your smartphone.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-handshake"></i>
+<h3>Practical Learning</h3>
+<p>Focus on real-world skills that can help you explore digital opportunities.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-shield-alt"></i>
+<h3>Trusted Learning</h3>
+<p>Clear guidance, beginner support and practical knowledge for your learning journey.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">What You Can Learn</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fas fa-video"></i>
+<h3>Video Editing</h3>
+<p>Create professional videos easily.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-laptop-code"></i>
+<h3>Content Creation</h3>
+<p>Grow your online presence.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-comments"></i>
+<h3>Communication</h3>
+<p>Improve confidence & speaking skills.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>Digital Marketing</h3>
+<p>Learn how to grow online business.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Why Choose Us</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fas fa-user-graduate"></i>
+<h3>Beginner Friendly</h3>
+<p>No experience needed. Anyone can start learning from scratch.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-mobile-alt"></i>
+<h3>Learn Anywhere</h3>
+<p>Study anytime using your smartphone or laptop.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-briefcase"></i>
+<h3>Income Opportunities</h3>
+<p>Explore freelancing, content creation and digital earning opportunities.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>Personal Growth</h3>
+<p>Build confidence and prepare yourself for future opportunities.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Explore Opportunities</h2>
+
+<div class="about">
+Learn practical digital skills that can help you explore freelancing, content creation and online income opportunities. Your growth depends on your consistency and willingness to learn.
+</div>
+
+</div>
+
+</section>
+
+<!-- STUDENT FEEDBACK -->
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Student Feedback</h2>
+
+<div class="grid">
+
+<div class="card">
+<i class="fas fa-user"></i>
+<h3>Aman Sharma</h3>
+<p>"Course simple tha aur mujhe affiliate marketing ka basic samajh aa gaya."</p>
+</div>
+
+<div class="card">
+<i class="fas fa-user"></i>
+<h3>Rahul Verma</h3>
+<p>"Mobile se hi learning start ki, beginners ke liye kaafi helpful laga."</p>
+</div>
+
+<div class="card">
+<i class="fas fa-user"></i>
+<h3>Neha Singh</h3>
+<p>"Content creation aur editing basics clear ho gaye. Good experience."</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+<section class="section">
+
+<div class="container">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Who can join this program?</h3>
+<p>Anyone can join. This learning program is beginner-friendly and no prior experience is required.</p>
+</div>
+
+<div class="card">
+<h3>Do I need a laptop?</h3>
+<p>No. You can start learning using your smartphone. A laptop is optional but helpful.</p>
+</div>
+
+<div class="card">
+<h3>Can these skills help me earn?</h3>
+<p>These skills can help you explore freelancing, content creation and other digital income opportunities. Results depend on your effort and consistency.</p>
+</div>
+
+<div class="card">
+<h3>How do I join?</h3>
+<p>Simply click the <b>Apply Now</b> or <b>Register Now</b> button, fill out the form and we'll guide you through the next steps.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+<h2>Start Your Journey</h2>
+
+<p>Join now and start building your digital future today.</p>
+
+<a class="btn"
+href="https://docs.google.com/forms/d/e/1FAIpQLSeLSg4gEL1TKtpG9tIxPaBSSFnSpLuaC_bhXBoTnaKT5txjQw/viewform?usp=header"
+target="_blank">
+Register Now
+</a>
+
+<br><br>
+
+<a class="whatsapp-btn"
+href="https://wa.me/917008585097"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+Chat on WhatsApp
+</a>
+
+</section>
+
+<footer>
+© 2026 ASHU WITH GROW. All Rights Reserved.
+</footer>
+
+<a class="floating-btn"
+href="https://wa.me/917008585097"
+target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+const cards=document.querySelectorAll(".card");
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+cards.forEach(card=>observer.observe(card));
+
+</script>
+
+</body>
+</html>
